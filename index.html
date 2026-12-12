@@ -85,7 +85,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .ask{margin:0;font-weight:400;text-shadow:0 1px 8px rgba(80,100,130,.18)}
 .ask1{display:block;font:400 clamp(26px,4.2vw,40px)/1 "Cormorant Garamond",serif;text-transform:uppercase;letter-spacing:.02em}
 .ask2{display:inline-block;font:400 clamp(42px,6.4vw,60px)/1.1 "Pinyon Script","Great Vibes",cursive;margin-top:4px;transform:rotate(-4deg)}
-.kort{display:block;width:min(460px,100%);height:auto;margin:34px auto 26px}
+.kort{display:block;width:min(460px,100%);height:auto;margin:34px auto 0}
+#app{margin-top:34px}
 @media(max-width:600px){.bandtop{grid-template-columns:1fr;justify-items:center}.bandtop>span{display:none}.band .lang{justify-self:center}}
 .status{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 auto 26px;max-width:480px;font-weight:700;font-size:17px}
 .status svg{width:26px;height:26px;flex:none}
@@ -306,6 +307,12 @@ app.addEventListener('click',e=>{
  if(go==='prev'&&S.step==='failed'){S.step='questions';render(true);return;}
  if(go==='change'){S.step='event';S.i=0;}
  render(true);
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href="https://lcfrid.com"]');if(!a)return;
+ e.preventDefault();
+ try{window.close();}catch(x){}
+ setTimeout(()=>{location.href=a.href;},300);
 });
 document.getElementById('l-no').onclick=()=>{S.lang='no';render();};
 document.getElementById('l-en').onclick=()=>{S.lang='en';render();};
