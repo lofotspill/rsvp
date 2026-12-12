@@ -191,7 +191,7 @@ const qs=new URLSearchParams(location.search);
 const hm=location.hash.match(/^#kode-([A-Za-z0-9]+)/);
 const lagre=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const hent=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
-const qrKode=(qs.get('q')||'').trim().toUpperCase();
+const qrKode=(qs.get('qr')||qs.get('q')||'').trim().toUpperCase();
 if(qrKode){lagre('rsvpKode',qrKode);lagre('rsvpLang','no');location.replace('https://lcfrid.com/konvolutt');}
 S.cd=(qs.get('kode')||(hm&&hm[1])||hent('rsvpKode')).toUpperCase();
 if(qs.get('kode'))lagre('rsvpKode',S.cd);
