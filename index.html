@@ -102,6 +102,8 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .status.fail{color:var(--err);border-color:#e3c4c4}
 .sumhead{font:600 15px/1.2 "Libre Baskerville",serif;margin:30px auto 0;max-width:480px;text-align:left;color:var(--soft)}
 .q .opts{flex-wrap:nowrap}
+.frist{font-style:italic;color:var(--soft);font-size:15px;margin:0 0 22px}
+.prevnote{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;margin:18px auto 0;max-width:420px}
 .req{color:inherit;font-weight:400}
 .chk{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;line-height:1.5}
 .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;background:var(--white);border:1px solid #b9b0a0;border-radius:6px;cursor:pointer;display:grid;place-content:center}
@@ -127,6 +129,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 
 </head>
 <body>
+
 <header class="band">
   <div class="bandtop">
     <span></span>
@@ -159,7 +162,7 @@ const T={
   of:(a,b)=>a+' av '+b+' hendelser',attend:'Kommer',decline:'Kommer ikke',next:'Neste',prev:'Tilbake',
   qHead:'Vi vil gjerne vite',allergy:'Allergier',opt:'valgfritt',
   song:'Hvilke sanger får deg ut på dansegulvet?',allergyQ:n=>'Har '+n+' noen allergier?',cc:'Landkode',speech:'Ønsker du å holde en tale eller ha et annet innslag?',
-  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',thanksNo:'Så synd at dere ikke kan komme. Takk for at dere ga beskjed.',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
+  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',frist:'Vennligst svar innen 1. mai 2027.',prevNote:'Dere har svart før. Svarene er fylt inn, så dere kan bare endre det som er nytt.',okUpd:'Svaret ditt er oppdatert',mailNote:'Vi sender en bekreftelse til',thanksNo:'Så synd at dere ikke kan komme. Takk for at dere ga beskjed.',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
   thanks:'Tusen takk',thanksSub:'Vi gleder oss til å feire sammen med dere.',change:'Endre svar',and:'og'},
  en:{back:'Return to the invitation',ask1:'Will you be',ask2:'joining us?',date:'7 July 2027, Værøy',
   proto:'<b>Prototype.</b> Nothing is saved yet. Test with <b>Lene Marie Frid</b> and the code <b>LILJE7</b>. The sample guest <b>Ola Nordmann</b> with the code <b>MAAKE3</b> shows a party invited only to the ceremony and the reception.',
@@ -170,7 +173,7 @@ const T={
   of:(a,b)=>a+' of '+b+' events',attend:'Will attend',decline:'Will not attend',next:'Next',prev:'Back',
   qHead:'A few questions',allergy:'Allergies',opt:'optional',
   song:'Which songs get you dancing?',allergyQ:n=>'Does '+n+' have any allergies?',cc:'Country code',speech:'Would you like to contribute?',
-  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',thanksNo:'We are sorry you cannot make it. Thank you for letting us know.',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
+  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',frist:'Please reply by 1 May 2027.',prevNote:'You have replied before. Your answers are filled in, so you only need to change what is new.',okUpd:'Your reply has been updated',mailNote:'We are sending a confirmation to',thanksNo:'We are sorry you cannot make it. Thank you for letting us know.',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
   thanks:'Thank you',thanksSub:'We look forward to celebrating with you.',change:'Change reply',and:'and'}
 };
 const EV=[
@@ -197,6 +200,7 @@ const joinNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+t('and')+'
 
 function find(){
  return `<section class="panel">
+ <p class="frist">${t('frist')}</p>
  <div id="f">
   <div class="field"><label class="l" for="nm">${t('name')}</label><input type="text" id="nm" autocomplete="name" value="${esc(S.nm)}"><p class="hint">${t('nameHint')}</p></div>
   <div class="field"><label class="l" for="cd">${t('code')}</label><input type="text" id="cd" class="code" autocapitalize="characters" autocomplete="off" value="${esc(S.cd)}"><p class="hint">${t('codeHint')}</p></div>
@@ -206,7 +210,7 @@ function find(){
 function found(){
  return `<section class="panel"><p class="sub" style="font-size:22px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px">${t('found')}</p>
  <ul class="party" style="margin:0">${S.party.guests.map(g=>`<li>${esc(g.name)}</li>`).join('')}</ul>
- <p class="hint" style="font-style:italic;margin-top:16px">${t('foundSub')}</p>
+ <p class="hint" style="font-style:italic;margin-top:16px">${t('foundSub')}</p>${S.prev?`<p class="prevnote">${t('prevNote')}</p>`:''}
  <div class="nav"><button class="btn" data-go="ok">${t('cont')}</button><button class="link" data-go="again">${t('again')}</button></div></section>`;
 }
 function event(){
@@ -238,7 +242,7 @@ function questions(){
  <div class="nav" style="margin-top:56px"><button class="btn" data-go="send" ${qOk()?'':'disabled'}>${t('send')}</button><button class="link" data-go="prev">${t('prev')}</button></div></section>`;
 }
 function thanks(){
- return `<section class="panel"><div class="status ok" role="status">${CHECK}<span>${t('okMsg')}</span></div>
+ return `<section class="panel"><div class="status ok" role="status">${CHECK}<span>${S.prev?t('okUpd'):t('okMsg')}</span></div>${SCRIPT_URL&&S.email?`<p class="hint" style="margin:-12px 0 22px">${t('mailNote')} ${esc(S.email.trim())}</p>`:''}
  <p class="sub">${t('thanks')}, ${esc(joinNames(S.party.guests.map(g=>first(g.name))))}!</p><p class="hint">${S.party.guests.some(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y'))?t('thanksSub'):t('thanksNo')}</p>
  <p class="sumhead">${t('sumHead')}</p>
  <div class="sum">${evs().map(e=>`<div class="sumh"><h3>${e.t[S.lang]}</h3>${goingTo(e.id).length?calLink(e):''}</div><ul>${S.party.guests.filter(g=>g.ev.includes(e.id)).map(g=>{const y=S.ans[e.id+':'+g.id]==='y';return `<li><span>${esc(g.name)}</span><span class="${y?'':'no'}">${y?t('attend'):t('decline')}</span></li>`}).join('')}</ul>`).join('')}</div>
@@ -303,10 +307,16 @@ app.addEventListener('change',e=>{
  const ok=S.party.guests.filter(g=>g.ev.includes(ev.id)).every(g=>S.ans[ev.id+':'+g.id]);
  app.querySelector('[data-go=next]').disabled=!ok;
 });
+function fyllForrige(pv){
+ S.prev=!!pv;if(!pv)return;
+ S.ans=Object.assign({},pv.ans||{});S.allergy=Object.assign({},pv.allergy||{});S.algYN={};
+ S.party.guests.forEach(g=>{if(S.ans['party:'+g.id]==='y')S.algYN[g.id]=(S.allergy[g.id]||'').trim()?'y':'n';});
+ S.email=pv.email||'';S.phone=pv.phone||'';if(pv.cc)S.cc=pv.cc;S.song=pv.song||'';S.speech=!!pv.speech;S.speechText=pv.speechText||'';
+}
 function doFind(){
  if(!SCRIPT_URL){const p=lookup();if(!p){S.err=true;render();return;}S.err=false;S.party=p;S.step='found';render(true);return;}
  const b=app.querySelector('[data-go=find]');if(b){b.disabled=true;b.textContent=t('searching');}
- api({action:'lookup',name:S.nm,code:S.cd}).then(j=>{if(j&&j.ok){S.err=false;S.party={code:S.cd,guests:j.guests};S.step='found';render(true);}else{S.err=true;render();}}).catch(()=>{S.err='net';render();});
+ api({action:'lookup',name:S.nm,code:S.cd}).then(j=>{if(j&&j.ok){S.err=false;S.party={code:S.cd,guests:j.guests};fyllForrige(j.prev);S.step='found';render(true);}else{S.err=true;render();}}).catch(()=>{S.err='net';render();});
 }
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.step==='find'&&e.target.tagName==='INPUT'){e.preventDefault();doFind();}});
 app.addEventListener('click',e=>{
@@ -314,7 +324,7 @@ app.addEventListener('click',e=>{
  e.preventDefault();
  const go=b.dataset.go,n=S.party?evs().length:0;
  if(go==='find'){doFind();return;}
- if(go==='again'){S.party=null;S.step='find';}
+ if(go==='again'){S.party=null;S.step='find';S.ans={};S.allergy={};S.algYN={};S.prev=false;S.email='';S.phone='';S.cc=null;S.song='';S.speech=false;S.speechText='';}
  if(go==='ok'){S.step='event';S.i=0;}
  if(go==='next'){if(S.i<n-1)S.i++;else S.step='questions';}
  if(go==='prev'){if(S.step==='questions'){S.step='event';S.i=n-1;}else if(S.i>0)S.i--;else S.step='found';}
@@ -335,6 +345,5 @@ document.getElementById('l-en').onclick=()=>{S.lang='en';render();};
 render();
 }
 </script>
-
 </body>
 </html>
