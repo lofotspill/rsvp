@@ -223,10 +223,10 @@ function questions(){
   ${S.qErr?`<p class="err" role="alert" style="margin:8px 0 0;text-align:left">${t('emailErr')}</p>`:''}</div>
  <div class="q"><label class="l" for="ph">${t('phone')}<span class="req" aria-hidden="true"> *</span></label><div class="tel"><input type="tel" id="cc" aria-label="${t('cc')}" autocomplete="tel-country-code" value="${esc(ccVal())}"><input type="tel" id="ph" autocomplete="tel-national" value="${esc(S.phone)}"></div></div>
  ${any.map(g=>{const v=S.algYN[g.id];return `<div class="q"><span class="l" id="alq-${g.id}">${esc(t('allergyQ')(first(g.name)))}<span class="req" aria-hidden="true"> *</span></span><div class="opts" role="radiogroup" aria-labelledby="alq-${g.id}"><label class="opt"><input type="radio" name="alg:${g.id}" value="y" ${v==='y'?'checked':''}><span>${t('yes2')}</span></label><label class="opt"><input type="radio" name="alg:${g.id}" value="n" ${v==='n'?'checked':''}><span>${t('no2')}</span></label></div><div id="alx-${g.id}" ${v==='y'?'':'hidden'} style="margin-top:12px"><label class="l" for="al-${g.id}">${t('algSpec')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="al-${g.id}" data-al="${g.id}" value="${esc(S.allergy[g.id]||'')}"></div></div>`}).join('')}
- ${fest?`<div class="q"><label class="l" for="song">${t('song')} (${t('opt')})</label><textarea id="song">${esc(S.song)}</textarea></div>
+ ${fest?`<div class="q"><label class="l" for="song">${t('song')}</label><textarea id="song">${esc(S.song)}</textarea></div>
  <div class="q"><label class="chk"><input type="checkbox" id="spk" ${S.speech?'checked':''}><span>${t('speakChk')}</span></label>
   <div id="spx" ${S.speech?'':'hidden'} style="margin-top:12px"><label class="l" for="sptext">${t('sText')}</label><textarea id="sptext">${esc(S.speechText)}</textarea></div></div>`:''}
- <div class="nav"><button class="btn" data-go="send" ${qOk()?'':'disabled'}>${t('send')}</button><button class="link" data-go="prev">${t('prev')}</button></div></section>`;
+ <div class="nav" style="margin-top:56px"><button class="btn" data-go="send" ${qOk()?'':'disabled'}>${t('send')}</button><button class="link" data-go="prev">${t('prev')}</button></div></section>`;
 }
 function thanks(){
  return `<section class="panel"><div class="status ok" role="status">${CHECK}<span>${t('okMsg')}</span></div>
