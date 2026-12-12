@@ -149,7 +149,7 @@ const T={
   of:(a,b)=>a+' av '+b+' hendelser',attend:'Kommer',decline:'Kommer ikke',next:'Neste',prev:'Tilbake',
   qHead:'Vi vil gjerne vite',allergy:'Allergier',opt:'valgfritt',
   song:'Hvilke sanger får deg ut på dansegulvet?',allergyQ:n=>'Har '+n+' noen allergier?',cc:'Landkode',speech:'Ønsker du å holde en tale eller ha et annet innslag?',
-  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
+  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
   thanks:'Tusen takk',thanksSub:'Vi gleder oss til å feire sammen med dere.',change:'Endre svar',and:'og'},
  en:{back:'Return to the invitation',ask1:'Will you be',ask2:'joining us?',date:'7 July 2027, Værøy',
   proto:'<b>Prototype.</b> Nothing is saved yet. Test with <b>Lene Marie Frid</b> and the code <b>LILJE7</b>. The sample guest <b>Ola Nordmann</b> with the code <b>MAAKE3</b> shows a party invited only to the ceremony and the reception.',
@@ -160,7 +160,7 @@ const T={
   of:(a,b)=>a+' of '+b+' events',attend:'Will attend',decline:'Will not attend',next:'Next',prev:'Back',
   qHead:'A few questions',allergy:'Allergies',opt:'optional',
   song:'Which songs get you dancing?',allergyQ:n=>'Does '+n+' have any allergies?',cc:'Country code',speech:'Would you like to contribute?',
-  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
+  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
   thanks:'Thank you',thanksSub:'We look forward to celebrating with you.',change:'Change reply',and:'and'}
 };
 const EV=[
@@ -173,7 +173,7 @@ const PARTIES=[
 ];
 const norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={lang:'no',step:'find',party:null,i:0,ans:{},allergy:{},song:'',speech:false,speechText:'',email:'',phone:'',cc:null,qErr:false,nm:'',cd:'',err:false};
+const S={lang:'no',step:'find',party:null,i:0,ans:{},allergy:{},song:'',speech:false,speechText:'',email:'',phone:'',cc:null,algYN:{},qErr:false,nm:'',cd:'',err:false};
 const qs=new URLSearchParams(location.search);
 const hm=location.hash.match(/^#kode-([A-Za-z0-9]+)/);
 S.cd=(qs.get('kode')||(hm&&hm[1])||'').toUpperCase();
@@ -209,7 +209,10 @@ function event(){
   <label class="opt"><input type="radio" name="${k}" value="n" ${v==='n'?'checked':''}><span>${t('decline')}</span></label></div></div>`}).join('')}</div>
  <div class="nav"><button class="btn" data-go="next" ${done?'':'disabled'}>${t('next')}</button><button class="link" data-go="prev">${t('prev')}</button></div>`;
 }
-const qOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())&&S.phone.replace(/\D/g,'').length>=6&&/\d/.test(ccVal());
+const attending=()=>S.party?S.party.guests.filter(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y')):[];
+const algOk=()=>attending().every(g=>S.algYN[g.id]==='n'||(S.algYN[g.id]==='y'&&(S.allergy[g.id]||'').trim()));
+const allergiSvar=()=>{const r={};attending().forEach(g=>{r[g.id]=S.algYN[g.id]==='y'?(S.allergy[g.id]||'').trim():'';});return r;};
+const qOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())&&S.phone.replace(/\D/g,'').length>=6&&/\d/.test(ccVal())&&algOk();
 const ccVal=()=>S.cc!==null?S.cc:(S.lang==='en'?'+61':'+47');
 function questions(){
  const any=S.party.guests.filter(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y'));
@@ -218,7 +221,7 @@ function questions(){
  <div class="q"><label class="l" for="em">${t('email')}</label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
   ${S.qErr?`<p class="err" role="alert" style="margin:8px 0 0;text-align:left">${t('emailErr')}</p>`:''}</div>
  <div class="q"><label class="l" for="ph">${t('phone')}</label><div class="tel"><input type="tel" id="cc" aria-label="${t('cc')}" autocomplete="tel-country-code" value="${esc(ccVal())}"><input type="tel" id="ph" autocomplete="tel-national" value="${esc(S.phone)}"></div></div>
- ${any.map(g=>`<div class="q"><label class="l" for="al-${g.id}">${esc(t('allergyQ')(first(g.name)))}</label><input type="text" id="al-${g.id}" data-al="${g.id}" value="${esc(S.allergy[g.id]||'')}"></div>`).join('')}
+ ${any.map(g=>{const v=S.algYN[g.id];return `<div class="q"><span class="l" id="alq-${g.id}">${esc(t('allergyQ')(first(g.name)))}</span><div class="opts" role="radiogroup" aria-labelledby="alq-${g.id}"><label class="opt"><input type="radio" name="alg:${g.id}" value="y" ${v==='y'?'checked':''}><span>${t('yes2')}</span></label><label class="opt"><input type="radio" name="alg:${g.id}" value="n" ${v==='n'?'checked':''}><span>${t('no2')}</span></label></div><div id="alx-${g.id}" ${v==='y'?'':'hidden'} style="margin-top:12px"><label class="l" for="al-${g.id}">${t('algSpec')}</label><input type="text" id="al-${g.id}" data-al="${g.id}" value="${esc(S.allergy[g.id]||'')}"></div></div>`}).join('')}
  ${fest?`<div class="q"><label class="l" for="song">${t('song')} (${t('opt')})</label><textarea id="song">${esc(S.song)}</textarea></div>
  <div class="q"><label class="chk"><input type="checkbox" id="spk" ${S.speech?'checked':''}><span>${t('speakChk')}</span></label>
   <div id="spx" ${S.speech?'':'hidden'} style="margin-top:12px"><label class="l" for="sptext">${t('sText')}</label><textarea id="sptext">${esc(S.speechText)}</textarea></div></div>`:''}
@@ -235,7 +238,7 @@ const CHECK='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13"
 const CROSS='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#9b2c2c"/><path d="M9 9l8 8M17 9l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function submitRSVP(){
  if(!SCRIPT_URL)return new Promise(r=>setTimeout(()=>r(true),900));
- return api({action:'submit',name:S.nm,code:S.cd,ans:S.ans,allergy:S.allergy,email:S.email,phone:S.phone,cc:ccVal(),song:S.song,speech:S.speech,speechText:S.speechText,lang:S.lang}).then(j=>!!(j&&j.ok));
+ return api({action:'submit',name:S.nm,code:S.cd,ans:S.ans,allergy:allergiSvar(),email:S.email,phone:S.phone,cc:ccVal(),song:S.song,speech:S.speech,speechText:S.speechText,lang:S.lang}).then(j=>!!(j&&j.ok));
 }
 function sending(){return `<section class="panel"><p class="sub" style="margin:20px 0">${t('sending')}</p></section>`;}
 function failed(){return `<section class="panel"><div class="status fail" role="alert">${CROSS}<span>${t('failMsg')}</span></div><p class="hint">${t('failSub')}</p>
@@ -283,6 +286,7 @@ app.addEventListener('change',e=>{
  const el=e.target;
  if(el.id==='spk'){S.speech=el.checked;document.getElementById('spx').hidden=!el.checked;return;}
  if(el.type!=='radio')return;
+ if(el.name.startsWith('alg:')){const id=el.name.slice(4);S.algYN[id]=el.value;document.getElementById('alx-'+id).hidden=el.value!=='y';if(el.value==='y')document.getElementById('al-'+id).focus();const sb=app.querySelector('[data-go=send]');if(sb)sb.disabled=!qOk();return;}
  if(el.name==='sp'){S.speech=el.value;document.getElementById('spx').hidden=el.value==='no';return;}
  S.ans[el.name]=el.value;
  const list=evs(),ev=list[S.i];
