@@ -162,7 +162,7 @@ const T={
   of:(a,b)=>a+' av '+b+' hendelser',attend:'Kommer',decline:'Kommer ikke',next:'Neste',prev:'Tilbake',
   qHead:'Vi vil gjerne vite',allergy:'Allergier',opt:'valgfritt',
   song:'Hvilke sanger får deg ut på dansegulvet?',allergyQ:n=>'Har '+n+' noen allergier?',cc:'Landkode',speech:'Ønsker du å holde en tale eller ha et annet innslag?',
-  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',frist:'Vennligst svar innen 1. mai 2027.',prevNote:'Dere har svart før. Svarene er fylt inn, så dere kan bare endre det som er nytt.',okUpd:'Svaret ditt er oppdatert',mailNote:'Vi sender en bekreftelse til',thanksNo:'Så synd at dere ikke kan komme. Takk for at dere ga beskjed.',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
+  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',frist:'Vennligst svar innen 1. mai 2027.',prevNote:'Dere har svart før. Svarene er fylt inn, så dere kan bare endre det som er nytt.',okUpd:'Svaret ditt er oppdatert',mailNote:'Du vil motta en bekreftelse på',thanksNo:'Så synd at dere ikke kan komme. Takk for at dere ga beskjed.',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
   thanks:'Tusen takk',thanksSub:'Vi gleder oss til å feire sammen med dere.',change:'Endre svar',and:'og'},
  en:{back:'Return to the invitation',ask1:'Will you be',ask2:'joining us?',date:'7 July 2027, Værøy',
   proto:'<b>Prototype.</b> Nothing is saved yet. Test with <b>Lene Marie Frid</b> and the code <b>LILJE7</b>. The sample guest <b>Ola Nordmann</b> with the code <b>MAAKE3</b> shows a party invited only to the ceremony and the reception.',
@@ -173,7 +173,7 @@ const T={
   of:(a,b)=>a+' of '+b+' events',attend:'Will attend',decline:'Will not attend',next:'Next',prev:'Back',
   qHead:'A few questions',allergy:'Allergies',opt:'optional',
   song:'Which songs get you dancing?',allergyQ:n=>'Does '+n+' have any allergies?',cc:'Country code',speech:'Would you like to contribute?',
-  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',frist:'Please reply by 1 May 2027.',prevNote:'You have replied before. Your answers are filled in, so you only need to change what is new.',okUpd:'Your reply has been updated',mailNote:'We are sending a confirmation to',thanksNo:'We are sorry you cannot make it. Thank you for letting us know.',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
+  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',frist:'Please reply by 1 May 2027.',prevNote:'You have replied before. Your answers are filled in, so you only need to change what is new.',okUpd:'Your reply has been updated',mailNote:'You will receive a confirmation at',thanksNo:'We are sorry you cannot make it. Thank you for letting us know.',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
   thanks:'Thank you',thanksSub:'We look forward to celebrating with you.',change:'Change reply',and:'and'}
 };
 const EV=[
@@ -189,8 +189,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const S={lang:'no',step:'find',party:null,i:0,ans:{},allergy:{},song:'',speech:false,speechText:'',email:'',phone:'',cc:null,algYN:{},qErr:false,nm:'',cd:'',err:false};
 const qs=new URLSearchParams(location.search);
 const hm=location.hash.match(/^#kode-([A-Za-z0-9]+)/);
-S.cd=(qs.get('kode')||(hm&&hm[1])||'').toUpperCase();
-if(qs.get('lang')==='en'||location.hash.includes('-en'))S.lang='en';
+const lagre=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const hent=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const qrKode=(qs.get('q')||'').trim().toUpperCase();
+if(qrKode){lagre('rsvpKode',qrKode);lagre('rsvpLang',qs.get('lang')==='en'?'en':'no');location.replace('https://lcfrid.com/');}
+S.cd=(qs.get('kode')||(hm&&hm[1])||hent('rsvpKode')).toUpperCase();
+if(qs.get('kode'))lagre('rsvpKode',S.cd);
+if(qs.get('lang')==='en'||location.hash.includes('-en')||(!qs.get('lang')&&hent('rsvpLang')==='en'))S.lang='en';
 const t=k=>T[S.lang][k];
 const app=document.getElementById('app');
 const evs=()=>EV.filter(e=>S.party.guests.some(g=>g.ev.includes(e.id)));
