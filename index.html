@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#b5c5d4">
+<meta name="description" content="Svar på invitasjonen til Lene og Cameron, 7.7.2027 på Værøy.">
+<meta property="og:title" content="Lene &amp; Cameron, 7.7.2027">
+<meta property="og:description" content="Svar på invitasjonen / Please RSVP">
+<meta property="og:image" content="https://rsvp.lcfrid.com/forhandsvisning.jpg">
+<meta property="og:url" content="https://rsvp.lcfrid.com/">
+<meta property="og:type" content="website">
 <title>RSVP Lene og Cameron</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&family=Pinyon+Script&family=Montserrat:wght@600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -150,7 +159,7 @@ const T={
   of:(a,b)=>a+' av '+b+' hendelser',attend:'Kommer',decline:'Kommer ikke',next:'Neste',prev:'Tilbake',
   qHead:'Vi vil gjerne vite',allergy:'Allergier',opt:'valgfritt',
   song:'Hvilke sanger får deg ut på dansegulvet?',allergyQ:n=>'Har '+n+' noen allergier?',cc:'Landkode',speech:'Ønsker du å holde en tale eller ha et annet innslag?',
-  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
+  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',thanksNo:'Så synd at dere ikke kan komme. Takk for at dere ga beskjed.',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
   thanks:'Tusen takk',thanksSub:'Vi gleder oss til å feire sammen med dere.',change:'Endre svar',and:'og'},
  en:{back:'Return to the invitation',ask1:'Will you be',ask2:'joining us?',date:'7 July 2027, Værøy',
   proto:'<b>Prototype.</b> Nothing is saved yet. Test with <b>Lene Marie Frid</b> and the code <b>LILJE7</b>. The sample guest <b>Ola Nordmann</b> with the code <b>MAAKE3</b> shows a party invited only to the ceremony and the reception.',
@@ -161,12 +170,12 @@ const T={
   of:(a,b)=>a+' of '+b+' events',attend:'Will attend',decline:'Will not attend',next:'Next',prev:'Back',
   qHead:'A few questions',allergy:'Allergies',opt:'optional',
   song:'Which songs get you dancing?',allergyQ:n=>'Does '+n+' have any allergies?',cc:'Country code',speech:'Would you like to contribute?',
-  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
+  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',thanksNo:'We are sorry you cannot make it. Thank you for letting us know.',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
   thanks:'Thank you',thanksSub:'We look forward to celebrating with you.',change:'Change reply',and:'and'}
 };
 const EV=[
- {id:'ceremony',t:{no:'Vielse',en:'Ceremony'},d:{no:'Onsdag 7. juli 2027',en:'Wednesday 7 July 2027'},tm:{no:'Kl. 14.00',en:'2:00 pm'},pl:'Værøy gamle kirke',n:{no:'Formell',en:'Formal'},cal:['20270707T120000Z','20270707T130000Z']},
- {id:'party',t:{no:'Bryllupsfest',en:'Reception'},d:{no:'Onsdag 7. juli 2027',en:'Wednesday 7 July 2027'},tm:{no:'Kl. 16.00',en:'4:00 pm'},pl:'Kultursalen, Værøy',n:{no:'Formell',en:'Formal'},cal:['20270707T140000Z','20270707T220000Z']}
+ {id:'ceremony',t:{no:'Vielse',en:'Ceremony'},d:{no:'Onsdag 7. juli 2027',en:'Wednesday 7 July 2027'},tm:{no:'Kl. 14.00',en:'2:00 pm'},pl:{no:'Værøy gamle kirke',en:'Værøy Old Church'},n:{no:'Formell',en:'Formal'},cal:['20270707T120000Z','20270707T130000Z']},
+ {id:'party',t:{no:'Bryllupsfest',en:'Reception'},d:{no:'Onsdag 7. juli 2027',en:'Wednesday 7 July 2027'},tm:{no:'Kl. 16.00',en:'4:00 pm'},pl:{no:'Kultursalen, Værøy',en:'Kultursalen (the cultural hall), Værøy'},n:{no:'Formell',en:'Formal'},cal:['20270707T140000Z','20270707T220000Z']}
 ];
 const PARTIES=[
  {code:'LILJE7',guests:[{id:'g1',name:'Lene Marie Frid',ev:['ceremony','party']},{id:'g2',name:'Cameron James Frid',ev:['ceremony','party']}]},
@@ -204,19 +213,19 @@ function event(){
  const list=evs(),e=list[S.i],gs=S.party.guests.filter(g=>g.ev.includes(e.id));
  const done=gs.every(g=>S.ans[e.id+':'+g.id]);
  return `<p class="count">${t('of')(S.i+1,list.length)}</p>
- <div class="evt"><h2>${e.t[S.lang]}</h2><p>${e.d[S.lang]}, ${e.tm[S.lang].toLowerCase()}</p><p class="place">${e.pl}</p>${e.n?`<p class="note">${t('dress')}: ${e.n[S.lang]}</p>`:''}</div>
+ <div class="evt"><h2>${e.t[S.lang]}</h2><p>${e.d[S.lang]}, ${e.tm[S.lang].toLowerCase()}</p><p class="place">${e.pl[S.lang]}</p>${e.n?`<p class="note">${t('dress')}: ${e.n[S.lang]}</p>`:''}</div>
  <div class="rows">${gs.map(g=>{const k=e.id+':'+g.id,v=S.ans[k];return `<div class="row"><span class="who">${esc(g.name)}</span><div class="opts">
   <label class="opt"><input type="radio" name="${k}" value="y" ${v==='y'?'checked':''}><span>${t('attend')}</span></label>
   <label class="opt"><input type="radio" name="${k}" value="n" ${v==='n'?'checked':''}><span>${t('decline')}</span></label></div></div>`}).join('')}</div>
  <div class="nav"><button class="btn" data-go="next" ${done?'':'disabled'}>${t('next')}</button><button class="link" data-go="prev">${t('prev')}</button></div>`;
 }
-const attending=()=>S.party?S.party.guests.filter(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y')):[];
+const attending=()=>S.party?S.party.guests.filter(g=>S.ans['party:'+g.id]==='y'):[];
 const algOk=()=>attending().every(g=>S.algYN[g.id]==='n'||(S.algYN[g.id]==='y'&&(S.allergy[g.id]||'').trim()));
 const allergiSvar=()=>{const r={};attending().forEach(g=>{r[g.id]=S.algYN[g.id]==='y'?(S.allergy[g.id]||'').trim():'';});return r;};
 const qOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.email.trim())&&S.phone.replace(/\D/g,'').length>=6&&/\d/.test(ccVal())&&algOk();
 const ccVal=()=>S.cc!==null?S.cc:(S.lang==='en'?'+61':'+47');
 function questions(){
- const any=S.party.guests.filter(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y'));
+ const any=attending();
  const fest=goingTo('party').length>0;
  return `<section class="panel"><p class="sub" style="margin-bottom:6px">${t('qHead')}</p><p class="hint" style="margin:0 0 24px"><span class="req">*</span> ${t('reqNote')}</p>
  <div class="q"><label class="l" for="em">${t('email')}<span class="req" aria-hidden="true"> *</span></label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
@@ -230,7 +239,7 @@ function questions(){
 }
 function thanks(){
  return `<section class="panel"><div class="status ok" role="status">${CHECK}<span>${t('okMsg')}</span></div>
- <p class="sub">${t('thanks')}, ${esc(joinNames(S.party.guests.map(g=>first(g.name))))}!</p><p class="hint">${t('thanksSub')}</p>
+ <p class="sub">${t('thanks')}, ${esc(joinNames(S.party.guests.map(g=>first(g.name))))}!</p><p class="hint">${S.party.guests.some(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y'))?t('thanksSub'):t('thanksNo')}</p>
  <p class="sumhead">${t('sumHead')}</p>
  <div class="sum">${evs().map(e=>`<div class="sumh"><h3>${e.t[S.lang]}</h3>${goingTo(e.id).length?calLink(e):''}</div><ul>${S.party.guests.filter(g=>g.ev.includes(e.id)).map(g=>{const y=S.ans[e.id+':'+g.id]==='y';return `<li><span>${esc(g.name)}</span><span class="${y?'':'no'}">${y?t('attend'):t('decline')}</span></li>`}).join('')}</ul>`).join('')}</div>
  <div class="nav"><a class="btn" href="https://lcfrid.com" style="display:inline-block;text-decoration:none">${t('back')}</a></div></section>`;
@@ -239,14 +248,14 @@ const CHECK='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13"
 const CROSS='<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#9b2c2c"/><path d="M9 9l8 8M17 9l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function submitRSVP(){
  if(!SCRIPT_URL)return new Promise(r=>setTimeout(()=>r(true),900));
- return api({action:'submit',name:S.nm,code:S.cd,ans:S.ans,allergy:allergiSvar(),email:S.email,phone:S.phone,cc:ccVal(),song:S.song,speech:S.speech,speechText:S.speechText,lang:S.lang}).then(j=>!!(j&&j.ok));
+ return api({action:'submit',name:S.nm,code:S.cd,ans:S.ans,allergy:allergiSvar(),email:S.email,phone:ccVal().trim()?S.phone.trim().replace(/^0+/,''):S.phone,cc:ccVal(),song:S.song,speech:S.speech,speechText:S.speechText,lang:S.lang}).then(j=>!!(j&&j.ok));
 }
 function sending(){return `<section class="panel"><p class="sub" style="margin:20px 0">${t('sending')}</p></section>`;}
 function failed(){return `<section class="panel"><div class="status fail" role="alert">${CROSS}<span>${t('failMsg')}</span></div><p class="hint">${t('failSub')}</p>
  <div class="nav"><button class="btn" data-go="retry">${t('retry')}</button><button class="link" data-go="prev">${t('prev')}</button></div></section>`;}
 const calTitle=e=>e.t[S.lang]+', Lene & Cameron';
-const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(e))+'&dates='+e.cal[0]+'/'+e.cal[1]+'&location='+encodeURIComponent(e.pl);
-const ics=e=>'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lcfrid//rsvp//NO','BEGIN:VEVENT','UID:'+e.id+'@lcfrid.com','DTSTAMP:20261212T000000Z','DTSTART:'+e.cal[0],'DTEND:'+e.cal[1],'SUMMARY:'+calTitle(e),'LOCATION:'+e.pl.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n'));
+const gcal=e=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(calTitle(e))+'&dates='+e.cal[0]+'/'+e.cal[1]+'&location='+encodeURIComponent(e.pl[S.lang]);
+const ics=e=>'data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lcfrid//rsvp//NO','BEGIN:VEVENT','UID:'+e.id+'@lcfrid.com','DTSTAMP:20261212T000000Z','DTSTART:'+e.cal[0],'DTEND:'+e.cal[1],'SUMMARY:'+calTitle(e),'LOCATION:'+e.pl[S.lang].replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n'));
 const isAndroid=/Android/i.test(navigator.userAgent);
 const CAL='<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke-linecap="round"/></svg>';
 const ICS={no:{ceremony:'vielse.ics',party:'fest.ics'},en:{ceremony:'ceremony.ics',party:'reception.ics'}};
