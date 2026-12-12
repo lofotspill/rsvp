@@ -93,6 +93,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .status.fail{color:var(--err);border-color:#e3c4c4}
 .sumhead{font:600 15px/1.2 "Libre Baskerville",serif;margin:30px auto 0;max-width:480px;text-align:left;color:var(--soft)}
 .q .opts{flex-wrap:nowrap}
+.req{color:#a0606a;font-weight:700}
 .chk{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;line-height:1.5}
 .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;background:var(--white);border:1px solid #b9b0a0;border-radius:6px;cursor:pointer;display:grid;place-content:center}
 .chk input:checked::after{content:"";width:12px;height:7px;border-left:2px solid #5f7b9a;border-bottom:2px solid #5f7b9a;transform:translateY(-2px) rotate(-45deg)}
@@ -149,7 +150,7 @@ const T={
   of:(a,b)=>a+' av '+b+' hendelser',attend:'Kommer',decline:'Kommer ikke',next:'Neste',prev:'Tilbake',
   qHead:'Vi vil gjerne vite',allergy:'Allergier',opt:'valgfritt',
   song:'Hvilke sanger får deg ut på dansegulvet?',allergyQ:n=>'Har '+n+' noen allergier?',cc:'Landkode',speech:'Ønsker du å holde en tale eller ha et annet innslag?',
-  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
+  sNo:'Nei',sSpeech:'Tale',sOther:'Annet innslag',sText:'Fortell litt om innslaget',send:'Send svar',calHead:'Legg til i kalenderen',calAdd:'Legg i kalender',dress:'Kleskode',sending:'Sender svaret ditt …',okMsg:'Svaret ditt er registrert',failMsg:'Svaret ble ikke sendt',failSub:'Sjekk internettforbindelsen og prøv igjen.',retry:'Prøv igjen',sumHead:'Oppsummering',reqNote:'må fylles ut',yes2:'Ja',no2:'Nei',algSpec:'Hvilke allergier?',searching:'Søker …',netErr:'Noe gikk galt. Prøv igjen.',email:'E-post',phone:'Telefon',contactHint:'Så vi kan nå dere hvis noe endrer seg.',emailErr:'Skriv inn en gyldig e-postadresse.',speakChk:'Jeg vil gjerne holde tale eller bidra med et innslag',
   thanks:'Tusen takk',thanksSub:'Vi gleder oss til å feire sammen med dere.',change:'Endre svar',and:'og'},
  en:{back:'Return to the invitation',ask1:'Will you be',ask2:'joining us?',date:'7 July 2027, Værøy',
   proto:'<b>Prototype.</b> Nothing is saved yet. Test with <b>Lene Marie Frid</b> and the code <b>LILJE7</b>. The sample guest <b>Ola Nordmann</b> with the code <b>MAAKE3</b> shows a party invited only to the ceremony and the reception.',
@@ -160,7 +161,7 @@ const T={
   of:(a,b)=>a+' of '+b+' events',attend:'Will attend',decline:'Will not attend',next:'Next',prev:'Back',
   qHead:'A few questions',allergy:'Allergies',opt:'optional',
   song:'Which songs get you dancing?',allergyQ:n=>'Does '+n+' have any allergies?',cc:'Country code',speech:'Would you like to contribute?',
-  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
+  sNo:'No',sSpeech:'Speech',sOther:'Something else',sText:'Tell us a little about it',send:'Send reply',calHead:'Add to your calendar',calAdd:'Add to calendar',dress:'Dress code',sending:'Sending your reply …',okMsg:'Your reply has been received',failMsg:'Your reply was not sent',failSub:'Check your internet connection and try again.',retry:'Try again',sumHead:'Summary',reqNote:'required',yes2:'Yes',no2:'No',algSpec:'Please specify',searching:'Searching …',netErr:'Something went wrong. Please try again.',email:'Email',phone:'Phone',contactHint:'So we can reach you if anything changes.',emailErr:'Please enter a valid email address.',speakChk:'I would like to give a speech or contribute something',
   thanks:'Thank you',thanksSub:'We look forward to celebrating with you.',change:'Change reply',and:'and'}
 };
 const EV=[
@@ -188,8 +189,8 @@ const joinNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+t('and')+'
 function find(){
  return `<section class="panel">
  <div id="f">
-  <div class="field"><label class="l" for="nm">${t('name')}</label><input type="text" id="nm" autocomplete="name" value="${esc(S.nm)}"><p class="hint">${t('nameHint')}</p></div>
-  <div class="field"><label class="l" for="cd">${t('code')}</label><input type="text" id="cd" class="code" autocapitalize="characters" autocomplete="off" value="${esc(S.cd)}"><p class="hint">${t('codeHint')}</p></div>
+  <div class="field"><label class="l" for="nm">${t('name')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="nm" autocomplete="name" value="${esc(S.nm)}"><p class="hint">${t('nameHint')}</p></div>
+  <div class="field"><label class="l" for="cd">${t('code')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="cd" class="code" autocapitalize="characters" autocomplete="off" value="${esc(S.cd)}"><p class="hint">${t('codeHint')}</p></div>
   <button type="button" class="btn" data-go="find" style="margin-top:20px">${t('cont')}</button>
   ${S.err?`<p class="err" role="alert" style="margin:16px auto 0">${S.err==='net'?t('netErr'):t('notFound')}</p>`:''}</div></section>`;
 }
@@ -217,11 +218,11 @@ const ccVal=()=>S.cc!==null?S.cc:(S.lang==='en'?'+61':'+47');
 function questions(){
  const any=S.party.guests.filter(g=>EV.some(e=>S.ans[e.id+':'+g.id]==='y'));
  const fest=goingTo('party').length>0;
- return `<section class="panel"><p class="sub" style="margin-bottom:24px">${t('qHead')}</p>
- <div class="q"><label class="l" for="em">${t('email')}</label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
+ return `<section class="panel"><p class="sub" style="margin-bottom:6px">${t('qHead')}</p><p class="hint" style="margin:0 0 24px"><span class="req">*</span> ${t('reqNote')}</p>
+ <div class="q"><label class="l" for="em">${t('email')}<span class="req" aria-hidden="true"> *</span></label><input type="email" id="em" autocomplete="email" value="${esc(S.email)}">
   ${S.qErr?`<p class="err" role="alert" style="margin:8px 0 0;text-align:left">${t('emailErr')}</p>`:''}</div>
- <div class="q"><label class="l" for="ph">${t('phone')}</label><div class="tel"><input type="tel" id="cc" aria-label="${t('cc')}" autocomplete="tel-country-code" value="${esc(ccVal())}"><input type="tel" id="ph" autocomplete="tel-national" value="${esc(S.phone)}"></div></div>
- ${any.map(g=>{const v=S.algYN[g.id];return `<div class="q"><span class="l" id="alq-${g.id}">${esc(t('allergyQ')(first(g.name)))}</span><div class="opts" role="radiogroup" aria-labelledby="alq-${g.id}"><label class="opt"><input type="radio" name="alg:${g.id}" value="y" ${v==='y'?'checked':''}><span>${t('yes2')}</span></label><label class="opt"><input type="radio" name="alg:${g.id}" value="n" ${v==='n'?'checked':''}><span>${t('no2')}</span></label></div><div id="alx-${g.id}" ${v==='y'?'':'hidden'} style="margin-top:12px"><label class="l" for="al-${g.id}">${t('algSpec')}</label><input type="text" id="al-${g.id}" data-al="${g.id}" value="${esc(S.allergy[g.id]||'')}"></div></div>`}).join('')}
+ <div class="q"><label class="l" for="ph">${t('phone')}<span class="req" aria-hidden="true"> *</span></label><div class="tel"><input type="tel" id="cc" aria-label="${t('cc')}" autocomplete="tel-country-code" value="${esc(ccVal())}"><input type="tel" id="ph" autocomplete="tel-national" value="${esc(S.phone)}"></div></div>
+ ${any.map(g=>{const v=S.algYN[g.id];return `<div class="q"><span class="l" id="alq-${g.id}">${esc(t('allergyQ')(first(g.name)))}<span class="req" aria-hidden="true"> *</span></span><div class="opts" role="radiogroup" aria-labelledby="alq-${g.id}"><label class="opt"><input type="radio" name="alg:${g.id}" value="y" ${v==='y'?'checked':''}><span>${t('yes2')}</span></label><label class="opt"><input type="radio" name="alg:${g.id}" value="n" ${v==='n'?'checked':''}><span>${t('no2')}</span></label></div><div id="alx-${g.id}" ${v==='y'?'':'hidden'} style="margin-top:12px"><label class="l" for="al-${g.id}">${t('algSpec')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="al-${g.id}" data-al="${g.id}" value="${esc(S.allergy[g.id]||'')}"></div></div>`}).join('')}
  ${fest?`<div class="q"><label class="l" for="song">${t('song')} (${t('opt')})</label><textarea id="song">${esc(S.song)}</textarea></div>
  <div class="q"><label class="chk"><input type="checkbox" id="spk" ${S.speech?'checked':''}><span>${t('speakChk')}</span></label>
   <div id="spx" ${S.speech?'':'hidden'} style="margin-top:12px"><label class="l" for="sptext">${t('sText')}</label><textarea id="sptext">${esc(S.speechText)}</textarea></div></div>`:''}
