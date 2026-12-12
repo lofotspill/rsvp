@@ -93,7 +93,7 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 .status.fail{color:var(--err);border-color:#e3c4c4}
 .sumhead{font:600 15px/1.2 "Libre Baskerville",serif;margin:30px auto 0;max-width:480px;text-align:left;color:var(--soft)}
 .q .opts{flex-wrap:nowrap}
-.req{color:#a0606a;font-weight:700}
+.req{color:inherit;font-weight:400}
 .chk{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;line-height:1.5}
 .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;background:var(--white);border:1px solid #b9b0a0;border-radius:6px;cursor:pointer;display:grid;place-content:center}
 .chk input:checked::after{content:"";width:12px;height:7px;border-left:2px solid #5f7b9a;border-bottom:2px solid #5f7b9a;transform:translateY(-2px) rotate(-45deg)}
@@ -189,8 +189,8 @@ const joinNames=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+t('and')+'
 function find(){
  return `<section class="panel">
  <div id="f">
-  <div class="field"><label class="l" for="nm">${t('name')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="nm" autocomplete="name" value="${esc(S.nm)}"><p class="hint">${t('nameHint')}</p></div>
-  <div class="field"><label class="l" for="cd">${t('code')}<span class="req" aria-hidden="true"> *</span></label><input type="text" id="cd" class="code" autocapitalize="characters" autocomplete="off" value="${esc(S.cd)}"><p class="hint">${t('codeHint')}</p></div>
+  <div class="field"><label class="l" for="nm">${t('name')}</label><input type="text" id="nm" autocomplete="name" value="${esc(S.nm)}"><p class="hint">${t('nameHint')}</p></div>
+  <div class="field"><label class="l" for="cd">${t('code')}</label><input type="text" id="cd" class="code" autocapitalize="characters" autocomplete="off" value="${esc(S.cd)}"><p class="hint">${t('codeHint')}</p></div>
   <button type="button" class="btn" data-go="find" style="margin-top:20px">${t('cont')}</button>
   ${S.err?`<p class="err" role="alert" style="margin:16px auto 0">${S.err==='net'?t('netErr'):t('notFound')}</p>`:''}</div></section>`;
 }
